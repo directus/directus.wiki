@@ -18,23 +18,24 @@
 
  ```json
  {
-     "version": "0.2.0",
-     "configurations": [
-         {
-             "type": "pwa-node",
-             "request": "launch",
-             "name": "Debug Api",
-             "skipFiles": [
-                 "<node_internals>/**"
-             ],
-             "program": "${workspaceFolder}/src/start.ts",
-             "preLaunchTask": "npm: build",
-             "outFiles": [
-                 "${workspaceFolder}/dist/**/*.js"
-             ]
-         }
-     ]
- }
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Debug Api",
+            "skipFiles": [
+                "<node_internals>/**"
+            ],
+            "cwd": "${workspaceFolder}/api",
+            "runtimeExecutable": "pnpm",
+            "runtimeArgs": [
+                "run",
+                "dev"
+            ],
+        }
+    ]
+}
  ```
 
 2. Make sure that you have caching disabled as it otherwise returns the cached response. To disable this, goto your `.env` file in the api and set `CACHE_ENABLED` to `false`.
